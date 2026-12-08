@@ -8,9 +8,9 @@
 class GhosttyOpacity < Formula
   desc "Menu bar sliders for Ghostty and cmux background opacity and blur"
   homepage "https://github.com/1-800-CASUALME/ghostty-opacity"
-  url "https://github.com/1-800-CASUALME/ghostty-opacity/archive/fb86413f28a2c8bc79772ff62bdc44ea5a72ccc4.tar.gz"
+  url "https://github.com/1-800-CASUALME/ghostty-opacity/archive/5be3a4436b385f33a6c9646c140c83a27cb0d22b.tar.gz"
   version "1.1.0"
-  sha256 "b37885868bcaa32a0fc0db246892f34ea544543306f0c1043a2551a312ae0245"
+  sha256 "f77ab8242e5229d35d531b46d8bd076af2742139738a0c7fc05f2deee2bf14ea"
   license "MIT"
   head "https://github.com/1-800-CASUALME/ghostty-opacity.git", branch: "main"
 
@@ -23,11 +23,6 @@ class GhosttyOpacity < Formula
 
   def caveats
     <<~EOS
-      Start it now and at every login (it lives in the menu bar):
-        brew services start ghostty-opacity
-      Or start it just this once:
-        brew services run ghostty-opacity
-
       The first time, click the menu bar icon and allow Accessibility access
       so changes apply live. The app is signed ad hoc, so after each upgrade
       macOS treats it as a new app: turn Ghostty Opacity off and on again in
