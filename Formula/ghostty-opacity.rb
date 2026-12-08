@@ -8,9 +8,9 @@
 class GhosttyOpacity < Formula
   desc "Menu bar sliders for Ghostty and cmux background opacity and blur"
   homepage "https://github.com/1-800-CASUALME/ghostty-opacity"
-  url "https://github.com/1-800-CASUALME/ghostty-opacity/archive/8d47f225695d2511c13ba2225c674f6e9213ab66.tar.gz"
+  url "https://github.com/1-800-CASUALME/ghostty-opacity/archive/fb86413f28a2c8bc79772ff62bdc44ea5a72ccc4.tar.gz"
   version "1.1.0"
-  sha256 "7eeb6367c36de27969b571d53f12a82e23b7051e34374ecd11b51289d2a471da"
+  sha256 "b37885868bcaa32a0fc0db246892f34ea544543306f0c1043a2551a312ae0245"
   license "MIT"
   head "https://github.com/1-800-CASUALME/ghostty-opacity.git", branch: "main"
 
@@ -19,24 +19,27 @@ class GhosttyOpacity < Formula
   def install
     # Ad hoc signature: no certificate is created and the keychain is not touched.
     system "./build.sh", "--adhoc", "--dest", prefix
-
-    # `ghostty-opacity` opens the app through the stable opt path.
-    (bin/"ghostty-opacity").write <<~SH
-      #!/bin/bash
-      exec /usr/bin/open "#{opt_prefix}/Ghostty Opacity.app"
-    SH
   end
 
   def caveats
     <<~EOS
-      Start it (it lives in the menu bar, with no Dock icon):
-        ghostty-opacity
+      Start it now and at every login (it lives in the menu bar):
+        brew services start ghostty-opacity
+      Or start it just this once:
+        brew services run ghostty-opacity
 
       The first time, click the menu bar icon and allow Accessibility access
-      so changes apply live. The app is signed ad hoc, so after each
-      `brew upgrade` macOS treats it as a new app: switch Ghostty Opacity off
-      and on again in System Settings > Privacy & Security > Accessibility.
+      so changes apply live. The app is signed ad hoc, so after each upgrade
+      macOS treats it as a new app: turn Ghostty Opacity off and on again in
+      System Settings > Privacy & Security > Accessibility.
     EOS
+  end
+
+  # Runs the app's own binary through launchd. The opt path stays the same
+  # across upgrades, and `brew upgrade` restarts it.
+  service do
+    run [opt_prefix/"Ghostty Opacity.app/Contents/MacOS/ghostty-opacity"]
+    process_type :interactive
   end
 
   test do
