@@ -5,16 +5,18 @@ Homebrew formulae for small macOS tools by 1-800-CASUALME.
 | Formula | What it is |
 |---|---|
 | [`ghostty-opacity`](Formula/ghostty-opacity.rb) | Menu bar sliders for Ghostty and cmux background opacity and blur. [Source](https://github.com/1-800-CASUALME/ghostty-opacity) |
+| [`twin`](Formula/twin.rb) | Keeps a Mac and a Linux workstation in sync: Claude Code sessions, repos, dotfiles, shell history, tmux. Builds Twin.app and the `twin` command. [Source](https://github.com/1-800-CASUALME/twin) |
 
 ## Install
 
 ```bash
 brew install 1-800-CASUALME/tap/ghostty-opacity
+brew install 1-800-CASUALME/tap/twin
 ```
 
 Installing by the full name trusts that one formula only (Homebrew's
 [tap trust](https://docs.brew.sh/Tap-Trust)). To review or remove trust later:
-`brew trust --json=v1` and `brew untrust --formula 1-800-CASUALME/tap/ghostty-opacity`.
+`brew trust --json=v1` and, for example, `brew untrust --formula 1-800-CASUALME/tap/ghostty-opacity`.
 
 ## Why formulae build from source
 
