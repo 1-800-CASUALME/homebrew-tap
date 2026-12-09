@@ -8,9 +8,8 @@
 class GhosttyOpacity < Formula
   desc "Menu bar sliders for Ghostty and cmux background opacity and blur"
   homepage "https://github.com/1-800-CASUALME/ghostty-opacity"
-  url "https://github.com/1-800-CASUALME/ghostty-opacity/archive/5be3a4436b385f33a6c9646c140c83a27cb0d22b.tar.gz"
-  version "1.1.0"
-  sha256 "f77ab8242e5229d35d531b46d8bd076af2742139738a0c7fc05f2deee2bf14ea"
+  url "https://github.com/1-800-CASUALME/ghostty-opacity/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "1d6cea8f96bed6f2dac8375f30f346a9a736beeaac353e5e01ef6b97ad08f1d8"
   license "MIT"
   head "https://github.com/1-800-CASUALME/ghostty-opacity.git", branch: "main"
 

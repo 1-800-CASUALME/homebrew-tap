@@ -12,9 +12,8 @@
 class Twin < Formula
   desc "Keep a Mac and a Linux workstation in sync: Claude Code, repos, dotfiles"
   homepage "https://github.com/1-800-CASUALME/twin"
-  url "https://github.com/1-800-CASUALME/twin/archive/2fba0f58d365dde0d08ed2ff7c735dcfc8974140.tar.gz"
-  version "0.2.0"
-  sha256 "67a16c346e7567b2ba42089311b45d3257110063077beb8f65d90e80ffc49227"
+  url "https://github.com/1-800-CASUALME/twin/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "dfe3f392616c83f1d23ff5cf95f00fcde91efa7296d1705e26d5e1d1b435df28"
   license "MIT"
   head "https://github.com/1-800-CASUALME/twin.git", branch: "main"
 
